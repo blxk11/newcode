@@ -1,4 +1,4 @@
-
+#task1
 from abc import ABC, abstractmethod
 
 class Animal(ABC):
@@ -17,7 +17,7 @@ class Cat(Animal):
     def speak(self):
         print("Cat says Meow!")
 
-
+print("---------Task1 output---------")
 dog = Dog()
 cat = Cat()
 
@@ -25,7 +25,7 @@ dog.speak()
 cat.speak()
 
 
-
+#task2
 from abc import ABC, abstractmethod
 
 class PaymentGateway(ABC):
@@ -44,7 +44,7 @@ class Stripe(PaymentGateway):
     def pay(self, amount):
         print("Payment of", amount, "made using Stripe")
 
-
+print("-----------Task2 Output--------")
 paypal = PayPal()
 stripe = Stripe()
 
@@ -54,7 +54,7 @@ stripe.pay(2000)
 
 
 
-
+#task3
 class Student:
 
     school = "Knovista"
@@ -78,14 +78,14 @@ class Student:
 
 
 student = Student("Vaishnav")
-
+print("---------Task3 Output--------")
 student.display_name()
 Student.display_school()
 Student.greet()
 
 
 
-
+#task4
 class User:
 
     user_count = 0
@@ -101,12 +101,12 @@ class User:
 user1 = User("John")
 user2 = User("Alice")
 user3 = User("Max")
-
+print("---------Task4 Output--------")
 user1.display_count()
 
 
 
-
+#task5
 
 class Validator:
 
@@ -118,5 +118,6 @@ class Validator:
             print("Invalid email")
 
 
+print("---------Task5 output--------")
 Validator.validate_email("user@gmail.com")
 Validator.validate_email("usergmail.com")

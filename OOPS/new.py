@@ -1,29 +1,31 @@
-# class Student:
-#     def __init__(self,name,age,marks):
-#         self.name = name
-#         self.age = age
-#         self.marks = marks
+#task1
+class Student:
+    def __init__(self,name,age,marks):
+        self.name = name
+        self.age = age
+        self.marks = marks
         
-#     def display(self):
-#         print(f"Student name is {self.name} age {self.age} and his marks are {self.marks}")
+    def display(self):
+        print(f"Student name is {self.name} age {self.age} and his marks are {self.marks}")
         
-#     def check_result(self):
-#         if self.marks >= 40:
-#             print("Pass")
-#         else:
-#             print("fail")
-# student1 = Student("John",21,41)
-# student2 = Student("martha",22,39)
-# student3 = Student("max",21,88)
+    def check_result(self):
+        if self.marks >= 40:
+            print("Pass")
+        else:
+            print("fail")
+student1 = Student("John",21,41)
+student2 = Student("martha",22,39)
+student3 = Student("max",21,88)
+print("Task1 output")
+student1.display()
+student1.check_result()
+student2.display()
+student2.check_result()
+student3.display()
+student3.check_result()
 
-# student1.display()
-# student1.check_result()
-# student2.display()
-# student2.check_result()
-# student3.display()
-# student3.check_result()
 
-
+#task2
 class Employee:
     company = "Google"
     def __init__(self,name,salary,department):
