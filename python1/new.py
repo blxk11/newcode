@@ -1,18 +1,15 @@
-class Shape:
-    def area(self):
-        print("This is a shape")
-    
-    
-class Rectangle(Shape):
-    def area(self,length,width):
-        return length * width
-    
-class Circle(Shape):
-    def area(self,radius):
-        return 3.14 * radius * radius
-    
-rectangle = Rectangle()
-circle = Circle()
+from abc import ABC, abstractmethod
 
-print(rectangle.area(10,5))
-print(circle.area(5))
+class Animal(ABC):
+    
+    @abstractmethod
+    def sound(self):
+        pass
+    
+class Dog(Animal):
+    def sound(self):
+        print("dog barks")
+        
+dog = Dog()
+dog.sound()
+    
