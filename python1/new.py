@@ -1,11 +1,10 @@
 class Employee:
     company = "google"
-    def __init__(self,name,salary):
-        self.name = name
-        self.salary = salary
+    
+    @classmethod
+    def change_company(cls,new_company):
+        cls.company = new_company
         
-    def display(self):
-        print(f"name {self.name}, salary {self.salary},company {self.company}")
+Employee.change_company("microsoft")
+print(Employee.company)
         
-obj = Employee("John",12000)
-obj.display()
