@@ -1,8 +1,14 @@
-a = 0
-b = 1
-for i in range(10):
-    print(a,end="")
+num = 153
+temp = num
+total = 0
+digits = len(str(num))
+
+while temp>0:
+    digit = temp % 10
+    total = total + digit ** digits
+    temp = temp // 10
     
-    c = a + b
-    a = b
-    b = c
+if total == num:
+    print("Its an amstrong number")
+else:
+    print("its not an amstrong number")
