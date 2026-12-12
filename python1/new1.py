@@ -1,14 +1,12 @@
-num = 153
+num = 121
 temp = num
 total = 0
-digits = len(str(num))
 
-while temp>0:
+while temp > 0:
     digit = temp % 10
-    total = total + digit ** digits
+    total = total * 10 + digit
     temp = temp // 10
-    
 if total == num:
-    print("Its an amstrong number")
+    print("palindrome")
 else:
-    print("its not an amstrong number")
+    print("not palindomre")
