@@ -1,22 +1,14 @@
-class Rectangle:
-    def __init__(self,length,width):
-        self.length = length
-        self.width = width
+class Student:
+    school = "ABC school"
+    
+    def __init__(self,name):
+        self.name = name
         
-    def area(self):
-        return self.length * self.width
-    
-    def parameter(self):
-        return 2 * (self.length + self.width)
-    
     def display(self):
-        area1 = self.area()
-        parameter1 = self.parameter()
-        print(f"Area is {area1}")
-        print(f"parameter is {parameter1}")
+        print(f"Name is {self.name} and school is {self.school}")
         
-rectangle = Rectangle(10,5)
+student1 = Student("john")
+student2 = Student("Alex")
 
-print(rectangle.area())
-print(rectangle.parameter())
-rectangle.display()
+student1.display()
+student2.display()
