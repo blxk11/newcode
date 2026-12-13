@@ -1,17 +1,22 @@
-class Employee:
-    def __init__(self,name,id,salary):
-        self.name = name
-        self.id = id
-        self.salary = salary
-    def annual_salary(self):
-        return self.salary * 12
+class Rectangle:
+    def __init__(self,length,width):
+        self.length = length
+        self.width = width
+        
+    def area(self):
+        return self.length * self.width
+    
+    def parameter(self):
+        return 2 * (self.length + self.width)
     
     def display(self):
-        annual = self.annual_salary()
-        print(f"Name is {self.name}")
-        print(f"Id is {self.id}")
-        print(f"monthly salary {self.salary}")
-        print(f"Annual salary {annual}")
+        area1 = self.area()
+        parameter1 = self.parameter()
+        print(f"Area is {area1}")
+        print(f"parameter is {parameter1}")
         
-emp = Employee("john",123,10000)
-emp.display()
+rectangle = Rectangle(10,5)
+
+print(rectangle.area())
+print(rectangle.parameter())
+rectangle.display()
