@@ -1,10 +1,7 @@
-class Employee:
-    company = "ABC Technologies"
+class Calculator:
     
-    @classmethod
-    def change_company(cls,new_company):
-        cls.company = new_company
-        
-Employee.change_company("Google")
+    @staticmethod
+    def add():
+        print(10 + 10)
 
-print(Employee.company)
+Calculator.add()    
