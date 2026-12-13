@@ -1,14 +1,10 @@
-class Student:
-    school = "ABC school"
+class Employee:
+    company = "ABC Technologies"
     
-    def __init__(self,name):
-        self.name = name
+    @classmethod
+    def change_company(cls,new_company):
+        cls.company = new_company
         
-    def display(self):
-        print(f"Name is {self.name} and school is {self.school}")
-        
-student1 = Student("john")
-student2 = Student("Alex")
+Employee.change_company("Google")
 
-student1.display()
-student2.display()
+print(Employee.company)
