@@ -1,38 +1,45 @@
-class ATM:
-    def __init__(self,name,pin,balance):
+class Vehicle:
+    def __init__(self,name,registration,rental_price):
         self.name = name
-        self.__pin = pin
-        self.__balance = balance
-        
-    def pin1(self,new_pin):
-        if self.__pin != new_pin:
-            print("Pin not verified")
+        self.registration = registration
+        self.rental_price = rental_price
+        self.available = True    
+    def rent_vehicle(self):
+        if self.available:
+            self.available = False
+            print("Vehicle succesfully rented")
             
-class Money(ATM):
-    def __init__(self,name,pin,balance):
-        super().__init__(name,pin,balance)
-        
+        else:
+            print("Vehcile not rented")
             
-    def withdrawn(self,new_pin,amount,pin):
-        super().pin1(new_pin,pin)
-        
-        if new_pin == self.__pin:
-            if amount > self.__balance:
-                print("NOt enough money")
-            else:
-                self.__balance = self.__balance - amount
-                print(f"Money withdrawn {amount}")
+    def return_vehicle(self):
+        if not self.available:
+            self.available = True
+            print("Vehicle succesfully retuned")
             
-    def check(self):
-        print(f"Current balance {self.__balance}")
+        else:
+            print("vehicle not retuned") 
+            
+    def calculate_cost(self,days) :
+        if days <= 0:
+            print("days must be greater than zero")
+            
+        else:
+            total = self.rental_price * days 
+            return total
         
     def display(self):
-        print(f"Account holder {self.name}")
-        print(f"Pin number {self.__pin}")
-        print(f"Account balance {self.__balance}")
+        print(f"Vehicle name {self.name}")
+        print(f"registration {self.registration}") 
+        print(f"price per day {self.rental_price}")  
         
-money = Money("john",2341,5000)
-money.pin1(2456)
-money.withdrawn(2343,2000,3425)
-money.check()
-money.display()
+        if self.available:
+            print("status avaialable")
+        else:
+            print("status rented") 
+            
+vehicle1 = Vehicle("swift","KL23452",1000) 
+
+vehicle1.display()
+vehicle1.rent_vehicle()   
+            
