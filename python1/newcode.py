@@ -1,28 +1,26 @@
-class Employee:
-    def __init__(self,name,employee_id,salary):
-        self.name = name
-        self.employee_id = employee_id
-        self.__salary = salary
+class Payment:
+    def __init__(self,amount):
+        self.amount = amount
         
-    @property
-    def salary(self):
-        return self.__salary
+    def process_payment(self):
+        print("Processing payment")
     
-    def display(self):
-        print(f"Employee name {self.name}")
-        print(f"Employee id {self.employee_id}")
-        print(f"Employee salary {self.salary}")
+class CreditCard(Payment):
+    def __init__(self,amount):
+        super().__init__(amount)
         
-    def increased(self,percentage):
-        if percentage <= 0:
-            print("Value must be greater than zero")
-        else:
-            
-            increase = self.__salary * percentage / 100
-            self.__salary = self.__salary + increase
-            print(f"Salary after bonus {self.salary}")
+    def process_payment(self):
+        super().process_payment()
+        print(f"Credit card payment proceed {self.amount}")
+class Upi(Payment):
+    def __init__(self,amount):
+        super().__init__(amount)
         
-emp = Employee("john",101,10000)
-emp.display()
-emp.increased(5)
-    
+    def process_payment(self):
+        
+        print(f"Upi payment proceed  {self.amount}")
+        
+payment = [Upi(1000),CreditCard(2000)]
+
+for i in payment:
+    i.process_payment()
