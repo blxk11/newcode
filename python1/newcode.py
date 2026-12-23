@@ -1,59 +1,28 @@
-
-students = {}
-
-def add_student():
-    try:
-        student_id = int(input("Enter Student ID: "))
-        name = input("Enter Name: ")
-        marks = float(input("Enter Marks: "))
-
-        students[student_id] = {
-            "name": name,
-            "marks": marks
-            
-        }
-
-        print("Marks:",marks)
-
-    except ValueError:
-        print("Error: Enter valid ID and marks.")
+class Employee:
+    def __init__(self,name,employee_id,salary):
+        self.name = name
+        self.employee_id = employee_id
+        self.__salary = salary
         
-    except TypeError:
-        print("Error: Invalid data type.")
+    @property
+    def salary(self):
+        return self.__salary
     
-
-def view_student():
-    try:
-        student_id = int(input("Enter Student ID: "))
-        print(students[student_id]["name"])
-        print(students[student_id]["marks"])
-
-    except ValueError:
-        print("Enter a valid ID.")
-
-    except KeyError:
-        print("Student ID not found.")
-
-def main():
-    while True:
-        print("\n1. Add Student")
-        print("2. View Student")
-        print("3. Exit")
-
-        try:
-            choice = int(input("Choose option: "))
-
-            if choice == 1:
-                add_student()
-            elif choice == 2:
-                view_student()
-            elif choice == 3:
-                break
-            else:
-                print("Invalid choice.")
-
-        except ValueError:
-            print("Enter numbers only.")
-            raise
-
-main()
+    def display(self):
+        print(f"Employee name {self.name}")
+        print(f"Employee id {self.employee_id}")
+        print(f"Employee salary {self.salary}")
+        
+    def increased(self,percentage):
+        if percentage <= 0:
+            print("Value must be greater than zero")
+        else:
+            
+            increase = self.__salary * percentage / 100
+            self.__salary = self.__salary + increase
+            print(f"Salary after bonus {self.salary}")
+        
+emp = Employee("john",101,10000)
+emp.display()
+emp.increased(5)
+    

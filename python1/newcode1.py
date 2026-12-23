@@ -1,22 +1,21 @@
-class Patient:
-    def __init__(self,name,id,age,disease):
-        self.name = name
-        self.id = id
-        self.age = age
-        self.disease = disease
+class ParkingSystem:
+    def __init__(self,floors,spot,vehicle_type):
+        self.floors = floors
+        self.spot = spot
+        self.vehicle_type = vehicle_type
+        self.available = True
         
-    def update(self,new_disease):
-        
-        self.disease = new_disease
-        print("Disease updated successfully")
-           
-    def display(self):
-        print(f"patient name {self.name}")
-        print(f"Patient Age {self.age}")
-        print(f"patient id {self.id}")
-        print(f"patient disease {self.disease}")
-        
-        
-patient1 = Patient("john",191,45,"Nippa")
-patient1.update("malaria")
-patient1.display() 
+    def vehicle_spot(self,amount):
+        if self.available:
+            self.available = False
+            print("Spot Available")
+            if self.vehicle_type == "Bus":
+                print("Vehicle fees 250rs")
+                fees = amount
+                if amount <=0:
+                    print("Enter the correct fees")
+                else:
+                    
+        else:
+            print("spot not available")        
+            
